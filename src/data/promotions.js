@@ -1,0 +1,2 @@
+const promotions = [{ id: 1, name: 'Summer Sale', discount: 20, start: '2026-06-01', end: '2026-08-31', products: 'All Smartphones', status: 'Active' }, { id: 2, name: 'New Year Offer', discount: 15, start: '2027-01-01', end: '2027-01-15', products: 'Selected Products', status: 'Scheduled' }, { id: 3, name: 'Accessory Bundle', discount: 10, start: '2025-12-01', end: '2025-12-31', products: 'Chargers & Accessories', status: 'Expired' }]
+export default promotions

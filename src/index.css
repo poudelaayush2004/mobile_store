@@ -1,0 +1,139 @@
+@import 'tailwindcss';
+
+/* ── Design tokens ─────────────────────────────────────────────────── */
+@theme {
+  /* ── Primary Blue scale ──────────────────────────────────────────── */
+  --color-brand-950:  #021234;   /* Deep Navy  — header, footer, dark sections */
+  --color-brand-900:  #0636AD;   /* Navy       — dark blue backgrounds          */
+  --color-brand-700:  #064BD4;   /* Primary    — main buttons, links            */
+  --color-brand-600:  #0864E5;   /* Bright     — hover / active states          */
+  --color-brand-400:  #4286E5;   /* Sky        — secondary highlights           */
+  --color-brand-200:  #88B7F4;   /* Light      — hero backgrounds               */
+
+  /* ── Navy scale (alias for brand primitives) ─────────────────────── */
+  --color-navy-950:  #021234;
+  --color-navy-900:  #0636AD;
+  --color-navy-800:  #05329A;
+  --color-navy-700:  #064BD4;
+  --color-navy-600:  #0864E5;
+  --color-navy-400:  #4286E5;
+  --color-navy-200:  #88B7F4;
+  --color-navy-50:   #EDF3FC;
+
+  /* ── Accent scale (primary blue used for CTAs) ───────────────────── */
+  --color-accent-700: #064BD4;
+  --color-accent-600: #0864E5;
+  --color-accent-500: #4B8AF0;
+  --color-accent-400: #88B7F4;
+  --color-accent-300: #B9D3F8;
+  --color-accent-200: #D3E5FB;
+  --color-accent-100: #E8F1FF;
+  --color-accent-50:  #EDF3FC;
+
+  /* ── Neutral scale ───────────────────────────────────────────────── */
+  --color-neutral-950: #0A0B13;  /* Near Black  — strong headings  */
+  --color-neutral-900: #021234;  /* Heading     — same as brand-950 */
+  --color-neutral-700: #35373F;  /* Body text                       */
+  --color-neutral-500: #5A6470;  /* Secondary text                  */
+  --color-neutral-400: #7F8A93;  /* Muted text                      */
+  --color-neutral-300: #A8B0BA;  /* Disabled text                   */
+  --color-neutral-200: #9FAEC1;  /* Medium gray                     */
+  --color-neutral-100: #DDE5F0;  /* Border gray                     */
+  --color-neutral-50:  #EDF3FC;  /* Light blue bg                   */
+  --color-neutral-25:  #F5F7FA;  /* Soft gray page bg               */
+  --color-neutral-10:  #FDFDFD;  /* Off white surfaces              */
+
+  /* ── Semantic ────────────────────────────────────────────────────── */
+  --color-success:       #068C53;
+  --color-success-light: #E7F7EF;
+  --color-warning:       #FBB91E;
+  --color-warning-light: #FFF7DD;
+  --color-error:         #EF4444;
+  --color-error-light:   #FDECEC;
+  --color-info:          #0864E5;
+  --color-info-light:    #E8F1FF;
+
+  /* ── Accent / promotional ────────────────────────────────────────── */
+  --color-promo-orange:  #FA6325;
+  --color-promo-gold:    #FBB91E;
+  --color-promo-pink:    #EF427B;
+  --color-promo-purple:  #8642B1;
+  --color-promo-cyan:    #00A9D9;
+  --color-promo-green:   #068C53;
+  --color-promo-emerald: #04A66A;
+
+  /* ── Font ────────────────────────────────────────────────────────── */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system,
+    'Segoe UI', Roboto, sans-serif;
+
+  /* ── Shadow ──────────────────────────────────────────────────────── */
+  --shadow-card: 0 1px 2px rgb(2 18 52 / 0.04),
+    0 8px 24px -8px rgb(2 18 52 / 0.10);
+}
+
+/* ── Utilities ─────────────────────────────────────────────────────── */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes category-marquee-scroll {
+  to { transform: translateX(-50%); }
+}
+
+.category-marquee {
+  overflow: hidden;
+}
+
+.category-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: category-marquee-scroll 30s linear infinite;
+}
+
+.category-marquee-group {
+  display: flex;
+  gap: 1rem;
+  padding-right: 1rem;
+}
+
+.category-marquee-group > * {
+  width: 11rem;
+  flex: 0 0 11rem;
+}
+
+.category-marquee:hover .category-marquee-track,
+.category-marquee:focus-within .category-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .category-marquee {
+    overflow-x: auto;
+  }
+
+  .category-marquee-track {
+    animation: none;
+  }
+}
+
+/* ── Base ──────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans bg-white;
+    color: #35373F;
+  }
+
+  #root {
+    min-height: 100dvh;
+  }
+}

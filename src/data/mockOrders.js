@@ -1,0 +1,115 @@
+const now = Date.now()
+const DAY = 24 * 60 * 60 * 1000
+
+const mockOrders = [
+  {
+    id: 'AP-845291-2031',
+    placedAt: new Date(now - 10 * DAY).toISOString(),
+    status: 'delivered',
+    customerInfo: { firstName: 'Ramesh', lastName: 'Karki', email: 'ramesh@example.com', phone: '+977 9801234567' },
+    shippingAddress: {
+      firstName: 'Ramesh', lastName: 'Karki',
+      addressLine1: 'New Baneshwor-14', addressLine2: '',
+      city: 'Kathmandu', state: 'Bagmati', zipCode: '44600',
+      country: 'Nepal', phone: '+977 9801234567',
+    },
+    deliveryMethod: 'standard',
+    paymentMethod: 'cod',
+    items: [
+      { id: 1, name: 'iPhone 17 Pro Max', brand: 'Apple', category: 'smartphones', price: 184999, originalPrice: 209999, quantity: 1 },
+      { id: 5, name: 'AirPods Pro 2nd Gen', brand: 'Apple', category: 'earphones', price: 34999, originalPrice: 39999, quantity: 1 },
+    ],
+    subtotal: 219998,
+    discount: 25000,
+    shipping: 0,
+    total: 194998,
+  },
+  {
+    id: 'AP-739102-5817',
+    placedAt: new Date(now - 3 * DAY).toISOString(),
+    status: 'shipped',
+    customerInfo: { firstName: 'Ramesh', lastName: 'Karki', email: 'ramesh@example.com', phone: '+977 9801234567' },
+    shippingAddress: {
+      firstName: 'Ramesh', lastName: 'Karki',
+      addressLine1: 'Durbar Marg-8', addressLine2: 'Near Ratna Park',
+      city: 'Kathmandu', state: 'Bagmati', zipCode: '44600',
+      country: 'Nepal', phone: '+977 9801234567',
+    },
+    deliveryMethod: 'express',
+    paymentMethod: 'esewa',
+    items: [
+      { id: 12, name: 'iPad Pro M4', brand: 'Apple', category: 'tablets', price: 149999, originalPrice: 169999, quantity: 1 },
+      { id: 22, name: 'Anker Nano II 65W', brand: 'Anker', category: 'chargers', price: 4999, originalPrice: 6499, quantity: 2 },
+    ],
+    subtotal: 159997,
+    discount: 21999,
+    shipping: 665,
+    total: 138663,
+  },
+  {
+    id: 'AP-610438-9264',
+    placedAt: new Date(now - 1 * DAY).toISOString(),
+    status: 'processing',
+    customerInfo: { firstName: 'Ramesh', lastName: 'Karki', email: 'ramesh@example.com', phone: '+977 9801234567' },
+    shippingAddress: {
+      firstName: 'Ramesh', lastName: 'Karki',
+      addressLine1: 'New Baneshwor-14', addressLine2: '',
+      city: 'Kathmandu', state: 'Bagmati', zipCode: '44600',
+      country: 'Nepal', phone: '+977 9801234567',
+    },
+    deliveryMethod: 'standard',
+    paymentMethod: 'card',
+    items: [
+      { id: 16, name: 'WH-1000XM5', brand: 'Sony', category: 'headphones', price: 39999, originalPrice: 49999, quantity: 1 },
+    ],
+    subtotal: 39999,
+    discount: 10000,
+    shipping: 0,
+    total: 29999,
+  },
+  {
+    id: 'AP-502874-3198',
+    placedAt: new Date(now - 20 * DAY).toISOString(),
+    status: 'cancelled',
+    customerInfo: { firstName: 'Ramesh', lastName: 'Karki', email: 'ramesh@example.com', phone: '+977 9801234567' },
+    shippingAddress: {
+      firstName: 'Ramesh', lastName: 'Karki',
+      addressLine1: 'Lakeside-6', addressLine2: '',
+      city: 'Pokhara', state: 'Gandaki', zipCode: '33700',
+      country: 'Nepal', phone: '+977 9801234567',
+    },
+    deliveryMethod: 'pickup',
+    paymentMethod: 'khalti',
+    items: [
+      { id: 6, name: 'Galaxy Buds3 Pro', brand: 'Samsung', category: 'earphones', price: 27999, originalPrice: 31999, quantity: 1 },
+      { id: 20, name: 'MagSafe Charger', brand: 'Apple', category: 'chargers', price: 5999, originalPrice: 6999, quantity: 1 },
+    ],
+    subtotal: 33998,
+    discount: 4999,
+    shipping: 0,
+    total: 28999,
+  },
+  {
+    id: 'AP-398201-7546',
+    placedAt: new Date(now - 45 * DAY).toISOString(),
+    status: 'delivered',
+    customerInfo: { firstName: 'Ramesh', lastName: 'Karki', email: 'ramesh@example.com', phone: '+977 9801234567' },
+    shippingAddress: {
+      firstName: 'Ramesh', lastName: 'Karki',
+      addressLine1: 'Battisputali-2', addressLine2: '',
+      city: 'Kathmandu', state: 'Bagmati', zipCode: '44600',
+      country: 'Nepal', phone: '+977 9801234567',
+    },
+    deliveryMethod: 'standard',
+    paymentMethod: 'cod',
+    items: [
+      { id: 2, name: 'Galaxy S26 Ultra', brand: 'Samsung', category: 'smartphones', price: 159999, originalPrice: 184999, quantity: 1 },
+    ],
+    subtotal: 159999,
+    discount: 20000,
+    shipping: 0,
+    total: 139999,
+  },
+]
+
+export default mockOrders
